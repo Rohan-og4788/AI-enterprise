@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --sidebar: 210 33% 96%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 89%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 258 90% 66%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 189 94% 43%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 214 32% 93%;
+    --muted-foreground: 215 16% 47%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 89%;
+    --input: 214 32% 89%;
+    --ring: 239 84% 67%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 224 45% 6%;
+    --foreground: 210 40% 98%;
+    --sidebar: 224 44% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --card: 223 44% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 223 44% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 258 90% 66%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 189 94% 43%;
+    --accent-foreground: 224 45% 6%;
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 65%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 239 84% 67%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/75 backdrop-blur-xl border border-border/70;
+  }
+
+  .glass-subtle {
+    @apply bg-card/50 backdrop-blur-md border border-border/50;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--muted-foreground) / 0.12) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
+
+/* Markdown prose inside AI chat */
+.nexus-prose {
+  @apply text-sm leading-relaxed text-foreground space-y-3;
+}
+
+.nexus-prose h1,
+.nexus-prose h2,
+.nexus-prose h3 {
+  @apply font-semibold text-foreground tracking-tight mt-4 mb-2;
+}
+
+.nexus-prose h2 {
+  @apply text-base;
+}
+
+.nexus-prose h3 {
+  @apply text-sm;
+}
+
+.nexus-prose p {
+  @apply leading-6;
+}
+
+.nexus-prose ul {
+  @apply list-disc pl-5 space-y-1.5;
+}
+
+.nexus-prose ol {
+  @apply list-decimal pl-5 space-y-1.5;
+}
+
+.nexus-prose code {
+  @apply font-mono text-xs px-1.5 py-0.5 rounded bg-muted text-foreground border border-border/60;
+}
+
+.nexus-prose pre {
+  @apply rounded-lg bg-[#070A12] text-slate-100 p-3.5 overflow-x-auto border border-border my-3;
+}
+
+.nexus-prose pre code {
+  @apply bg-transparent border-0 p-0 text-slate-100;
+}
+
+.nexus-prose table {
+  @apply w-full border-collapse text-xs my-3 rounded-lg overflow-hidden border border-border;
+}
+
+.nexus-prose th {
+  @apply bg-muted/70 text-left font-semibold px-3 py-2 border-b border-border;
+}
+
+.nexus-prose td {
+  @apply px-3 py-2 border-b border-border/60;
+}
+
+.nexus-prose blockquote {
+  @apply border-l-2 border-primary pl-3 italic text-muted-foreground my-2;
+}
